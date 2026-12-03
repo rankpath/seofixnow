@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free SEO Fix Pack Checker | SEOFixNow</title>
-  <meta name="description" content="Free SEO checker: paste your page source and get a Fix Pack in seconds. Check title, meta description, headings, schema and images, then copy-paste the fixes.">
+  <meta name="description" content="Free SEO checker: enter a URL or paste your page source and get a Fix Pack. Check mobile speed, title, meta description, headings, schema and images, then copy-paste the fixes.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Adscraft Digital">
   <meta name="theme-color" content="#10143D">
@@ -50,7 +50,7 @@
         "operatingSystem": "Any (runs in the browser)",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
-        "description": "Free on-page SEO checker. Paste a page's HTML source to check the title, meta description, headings, canonical, schema and images, and get copy-paste fixes.",
+        "description": "Free SEO checker. Enter a URL for Google PageSpeed Insights mobile speed, or paste a page's HTML source to check the title, meta description, headings, canonical, schema and images, and get copy-paste fixes.",
         "provider": { "@id": "https://adscraftdigital.com/#organization" }
       },
       {
@@ -73,22 +73,22 @@
           {
             "@type": "Question",
             "name": "What does the Fix Pack Checker look at?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It checks the on-page basics Google reads first: the title tag, meta description, H1 and H2 headings, canonical tag, robots noindex, mobile viewport, language, Open Graph tags, structured data (schema), image alt text, amount of text and internal links." }
+            "acceptedAnswer": { "@type": "Answer", "text": "It checks the on-page basics Google reads first: the title tag, meta description, H1 and H2 headings, canonical tag, robots noindex, mobile viewport, language, Open Graph tags, structured data (schema), image alt text, amount of text and internal links. If you enter a URL, it also runs Google PageSpeed Insights for mobile speed and Core Web Vitals." }
           },
           {
             "@type": "Question",
             "name": "Is my page uploaded anywhere?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The check runs inside your own browser. The HTML you paste is not sent to any server." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The on-page check runs inside your own browser and the HTML you paste is not sent to any server. If you enter a URL, only that URL is sent to Google PageSpeed Insights to run the speed test." }
           },
           {
             "@type": "Question",
-            "name": "Why do I paste the page source instead of a URL?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Browsers do not let one website read another website's pages directly. Pasting the source (Ctrl+U or Cmd+Option+U, then copy all) lets the tool check any page, including pages that are not live yet." }
+            "name": "Should I enter a URL or paste the page source?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Both work, and both together give the most complete Fix Pack. A URL gives Google's mobile speed test and SEO audit. Pasting the source (Ctrl+U or Cmd+Option+U, then copy all) gives the full on-page check with copy-paste code, and also works for pages that are not live yet." }
           },
           {
             "@type": "Question",
             "name": "Does this tool check rankings or backlinks?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. It checks on-page SEO only. Rankings, backlinks, site speed and Google Search Console data need other tools. For a full review, book a free consultation with Adscraft Digital." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It checks on-page SEO and, with a URL, mobile speed. Rankings, backlinks and Google Search Console data need other tools. For a full review, book a free consultation with Adscraft Digital." }
           }
         ]
       }
@@ -222,6 +222,44 @@
     .copy:hover { background: var(--lavender); }
     pre { margin: 0; padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.55; background: var(--navy); color: #E9E7FA; white-space: pre-wrap; overflow-wrap: anywhere; }
     .note { font-size: 15px; color: var(--muted); margin: 0 0 16px; }
+    .hint { font-size: 14px; color: var(--muted); margin: 6px 0 16px; }
+    .or { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    /* Loading state while Google runs the speed test */
+    .loading { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--soft); color: var(--navy); font-size: 15px; }
+    .spinner { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 3px solid var(--lavender); border-top-color: var(--purple); animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Speed (Google PageSpeed Insights) */
+    .speed { margin: 0 0 40px; }
+    .speed h3 { font-size: 1.15rem; margin: 0 0 4px; letter-spacing: 0; }
+    .speed .src { font-size: 14px; color: var(--muted); margin: 0 0 16px; overflow-wrap: anywhere; }
+    .scores { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-bottom: 16px; }
+    .score { border-radius: 16px; padding: 16px 12px; text-align: center; }
+    .score b { display: block; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.1; }
+    .score span { font-size: 14px; font-weight: 600; }
+    .score.good { background: var(--pass-bg); color: var(--pass); }
+    .score.avg { background: var(--warn-bg); color: var(--warn); }
+    .score.poor { background: var(--fail-bg); color: var(--fail); }
+    .metrics { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); list-style: none; margin: 0 0 16px; padding: 0; }
+    .metrics li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+    .metrics li strong { display: block; font-size: 1.05rem; color: var(--navy); }
+    .metrics li.good strong { color: var(--pass); }
+    .metrics li.avg strong { color: var(--warn); }
+    .metrics li.poor strong { color: var(--fail); }
+    .sub { font-size: 1rem; margin: 20px 0 8px; letter-spacing: 0; }
+
+    /* Lead form: email me my Fix Pack */
+    .lead-card { margin-top: 40px; background: var(--lavender); border-radius: 24px; padding: 24px 16px; }
+    @media (min-width: 768px) { .lead-card { padding: 36px 40px; } }
+    .lead-card h2 { margin-top: 0; }
+    .lead-fields { display: grid; gap: 16px; margin-bottom: 16px; }
+    @media (min-width: 760px) { .lead-fields { grid-template-columns: repeat(3, 1fr); } }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--navy); font-weight: 500; }
+    .consent input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--purple); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .ok { margin: 12px 0 0; font-size: 15px; color: var(--pass); font-weight: 600; min-height: 1em; }
     [hidden] { display: none !important; }
 
     /* CTA */
@@ -278,11 +316,11 @@
         <h1>Free SEO Fix Pack Checker
           <span class="h1-th" lang="th">เช็ก SEO หน้าเว็บฟรี รู้ทันทีว่าต้องแก้อะไร พร้อมโค้ดให้ก๊อปไปวาง</span>
         </h1>
-        <p class="lead">Paste your page source. In a few seconds you get a Fix Pack: what Google may not like on the page, and copy-paste code to fix it.</p>
-        <p class="lead th" lang="th">วางซอร์สโค้ดหน้าเว็บ แล้วรับ Fix Pack ที่บอกว่าหน้าเว็บของคุณยังขาดอะไร เช่น title, meta description, หัวข้อ, schema และรูปภาพ พร้อมโค้ดสำหรับแก้</p>
+        <p class="lead">Enter your page URL, paste the page source, or both. You get a Fix Pack: what Google may not like on the page, and copy-paste code to fix it.</p>
+        <p class="lead th" lang="th">ใส่ลิงก์หรือวางซอร์สโค้ดหน้าเว็บ แล้วรับ Fix Pack ที่บอกว่าหน้าเว็บของคุณยังขาดอะไร เช่น title, meta description, หัวข้อ, schema และรูปภาพ พร้อมโค้ดสำหรับแก้</p>
         <span class="privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span>Runs in your browser. Nothing is uploaded. · <span class="th" lang="th">ไม่มีการส่งข้อมูลออกไปไหน</span></span>
+          <span>The on-page check runs in your browser. Your pasted code is not uploaded. · <span class="th" lang="th">โค้ดที่วางไม่ถูกส่งออกไปไหน</span></span>
         </span>
       </div>
     </section>
@@ -313,13 +351,18 @@
                 <input type="text" id="fp-city" placeholder="e.g. กรุงเทพ">
               </div>
             </div>
-            <label for="fp-html">Page source (HTML) <span class="th" lang="th">ซอร์สโค้ดหน้าเว็บ</span></label>
+            <label for="fp-url">Page URL <span class="opt">(for Google's speed test)</span> <span class="th" lang="th">ลิงก์หน้าเว็บ สำหรับเช็กความเร็ว</span></label>
+            <input type="text" id="fp-url" inputmode="url" autocomplete="url" placeholder="https://your-site.com/page/">
+            <p class="hint">We ask Google PageSpeed Insights to test this page on mobile. It takes 10–40 seconds. · <span class="th" lang="th">ระบบจะให้ Google ทดสอบหน้าเว็บบนมือถือ ใช้เวลา 10–40 วินาที</span></p>
+            <div class="or">and / or · <span class="th" lang="th">และ/หรือ</span></div>
+            <label for="fp-html">Page source (HTML) <span class="opt">(for the full on-page check)</span> <span class="th" lang="th">ซอร์สโค้ดหน้าเว็บ</span></label>
             <textarea id="fp-html" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>&#10;<head>&#10;  <title>…</title>&#10;  …"></textarea>
             <div class="actions">
               <button type="submit" class="btn btn-primary" id="fp-run">Create my Fix Pack <span aria-hidden="true">→</span></button>
               <button type="button" class="btn btn-ghost" id="fp-demo">Try with the SEOFixNow page</button>
             </div>
             <p class="msg" id="fp-msg" role="alert"></p>
+            <div class="loading" id="fp-loading" hidden><span class="spinner" aria-hidden="true"></span><span>Google is testing your page… this can take up to 40 seconds. · <span class="th" lang="th">กำลังทดสอบ รอสักครู่</span></span></div>
           </form>
         </div>
       </div>
@@ -331,12 +374,47 @@
         <span class="label">Your Fix Pack · <span class="th" lang="th">ผลการเช็ก</span></span>
         <h2>What to fix on this page</h2>
         <div class="summary" id="fp-summary"></div>
+        <div class="speed" id="fp-speed" hidden></div>
         <ul class="checks" id="fp-checks"></ul>
 
-        <span class="label">Copy-paste fixes · <span class="th" lang="th">โค้ดพร้อมใช้</span></span>
-        <h2>Code you can paste</h2>
-        <p class="note">Replace every part in [square brackets] with your real details before you publish. Never add reviews, prices or facts that are not true. · <span class="th" lang="th">แก้ทุกส่วนที่อยู่ใน [วงเล็บเหลี่ยม] ให้เป็นข้อมูลจริงก่อนใช้งาน</span></p>
-        <div class="snippets" id="fp-snippets"></div>
+        <div id="fp-code">
+          <span class="label">Copy-paste fixes · <span class="th" lang="th">โค้ดพร้อมใช้</span></span>
+          <h2>Code you can paste</h2>
+          <p class="note">Replace every part in [square brackets] with your real details before you publish. Never add reviews, prices or facts that are not true. · <span class="th" lang="th">แก้ทุกส่วนที่อยู่ใน [วงเล็บเหลี่ยม] ให้เป็นข้อมูลจริงก่อนใช้งาน</span></p>
+          <div class="snippets" id="fp-snippets"></div>
+        </div>
+
+        <!-- Lead form: sends the Fix Pack summary to a Google Sheet via Apps Script (see apps-script/README.md) -->
+        <div class="lead-card">
+          <span class="label">Free · <span class="th" lang="th">ฟรี</span></span>
+          <h2>Email me this Fix Pack</h2>
+          <p class="note">Get a copy of this report in your inbox. We'll also look at it and reply with one clear next step. · <span class="th" lang="th">รับรายงานนี้ทางอีเมล และเราจะดูให้ พร้อมแนะนำขั้นต่อไป 1 ข้อ</span></p>
+          <form id="lead-form" novalidate>
+            <div class="lead-fields">
+              <div>
+                <label for="lead-name">Name <span class="th" lang="th">ชื่อ</span></label>
+                <input type="text" id="lead-name" autocomplete="name" maxlength="100">
+              </div>
+              <div>
+                <label for="lead-email">Email <span class="th" lang="th">อีเมล</span> *</label>
+                <input type="text" id="lead-email" inputmode="email" autocomplete="email" maxlength="200" required>
+              </div>
+              <div>
+                <label for="lead-contact">LINE ID or phone <span class="opt">(optional)</span><br><span class="th" lang="th">LINE ID หรือเบอร์โทร</span></label>
+                <input type="text" id="lead-contact" autocomplete="tel" maxlength="100">
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="lead-website">Leave this empty</label><input type="text" id="lead-website" tabindex="-1" autocomplete="off"></div>
+            <label class="consent"><input type="checkbox" id="lead-consent">
+              <span>I agree that Adscraft Digital may keep these details and contact me about this Fix Pack. We never sell your data. · <span class="th" lang="th">ยินยอมให้ Adscraft Digital เก็บข้อมูลนี้และติดต่อกลับเรื่อง Fix Pack นี้ เราไม่ขายข้อมูลให้ใคร</span></span>
+            </label>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="lead-send">Send me my Fix Pack</button>
+            </div>
+            <p class="msg" id="lead-msg" role="alert"></p>
+            <p class="ok" id="lead-ok" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -362,19 +440,19 @@
         <div class="faq">
           <details>
             <summary>What does the Fix Pack Checker look at?</summary>
-            <p>It checks the on-page basics Google reads first: the title tag, meta description, H1 and H2 headings, canonical tag, robots noindex, mobile viewport, language, Open Graph tags, structured data (schema), image alt text, amount of text and internal links.</p>
+            <p>It checks the on-page basics Google reads first: the title tag, meta description, H1 and H2 headings, canonical tag, robots noindex, mobile viewport, language, Open Graph tags, structured data (schema), image alt text, amount of text and internal links. If you enter a URL, it also runs Google PageSpeed Insights for mobile speed and Core Web Vitals.</p>
           </details>
           <details>
             <summary>Is my page uploaded anywhere?</summary>
-            <p>No. The check runs inside your own browser. The HTML you paste is not sent to any server.</p>
+            <p>No. The on-page check runs inside your own browser and the HTML you paste is not sent to any server. If you enter a URL, only that URL is sent to Google PageSpeed Insights to run the speed test.</p>
           </details>
           <details>
-            <summary>Why do I paste the page source instead of a URL?</summary>
-            <p>Browsers do not let one website read another website's pages directly. Pasting the source (Ctrl+U or Cmd+Option+U, then copy all) lets the tool check any page, including pages that are not live yet.</p>
+            <summary>Should I enter a URL or paste the page source?</summary>
+            <p>Both work, and both together give the most complete Fix Pack. A URL gives Google's mobile speed test and SEO audit. Pasting the source (Ctrl+U or Cmd+Option+U, then copy all) gives the full on-page check with copy-paste code, and also works for pages that are not live yet.</p>
           </details>
           <details>
             <summary>Does this tool check rankings or backlinks?</summary>
-            <p>No. It checks on-page SEO only. Rankings, backlinks, site speed and Google Search Console data need other tools. For a full review, book a free consultation with Adscraft Digital.</p>
+            <p>No. It checks on-page SEO and, with a URL, mobile speed. Rankings, backlinks and Google Search Console data need other tools. For a full review, book a free consultation with Adscraft Digital.</p>
           </details>
         </div>
       </div>
@@ -395,6 +473,17 @@
   <script>
   (function () {
     "use strict";
+
+    // ---- Settings (see apps-script/README.md) ----
+    // Google PageSpeed Insights API key. Required: without a key Google's shared quota is usually used up.
+    // Restrict the key to adscraftdigital.com/* and to the PageSpeed Insights API in Google Cloud.
+    var PSI_KEY = "";
+    // Google Apps Script web app URL (ends in /exec). Empty = the lead form opens the visitor's email app instead.
+    var LEAD_ENDPOINT = "";
+    var LEAD_EMAIL = "vicky@adscraftdigital.com";
+
+    var dataLayer = window.dataLayer = window.dataLayer || [];
+    var last = null; // latest results, sent with the lead form
 
     var $ = function (id) { return document.getElementById(id); };
     var THAI = /[฀-๿]/;
@@ -571,10 +660,120 @@
       }
     }
 
-    function render(r, snips) {
+    // ---- Google PageSpeed Insights (mobile) ----
+    function normUrl(u) {
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      try { var x = new URL(u); return /^https?:$/.test(x.protocol) && x.hostname.indexOf(".") > 0 ? x.href : ""; } catch (e) { return ""; }
+    }
+
+    function runPsi(url) {
+      var q = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=seo&url=" +
+        encodeURIComponent(url) + (PSI_KEY ? "&key=" + encodeURIComponent(PSI_KEY) : "");
+      return fetch(q).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (!res.ok || j.error) { var e = new Error((j.error && j.error.message) || ("HTTP " + res.status)); e.status = res.status; throw e; }
+          return j;
+        });
+      });
+    }
+
+    function psiError(err) {
+      if (err.status === 429 || /quota/i.test(err.message)) return "Google's speed test has reached its limit for now. Please try again later, or paste the page source for the on-page check. · ระบบทดสอบความเร็วของ Google เต็มชั่วคราว ลองใหม่ภายหลัง";
+      if (err.status === 400 || err.status === 500) return "Google could not test this page. Check that the URL is public and opens without a login. · Google ทดสอบหน้านี้ไม่ได้ ตรวจว่าลิงก์เปิดได้แบบสาธารณะ";
+      return "Could not reach Google's speed test. Check your connection and try again. · เชื่อมต่อ Google ไม่ได้ ลองใหม่อีกครั้ง";
+    }
+
+    // Lighthouse titles use Markdown backticks, e.g. "Document has a `<title>` element"
+    function plain(t) { return String(t || "").replace(/`/g, ""); }
+
+    function grade(score) { return score == null ? "" : score >= 0.9 ? "good" : score >= 0.5 ? "avg" : "poor"; }
+
+    function parsePsi(j) {
+      var lh = j.lighthouseResult || {}, a = lh.audits || {}, cats = lh.categories || {};
+      var out = { perf: cats.performance ? cats.performance.score : null, seo: cats.seo ? cats.seo.score : null, lab: [], field: [], fieldScope: "", opps: [], seoChecks: [] };
+
+      [["largest-contentful-paint", "Largest Contentful Paint"], ["cumulative-layout-shift", "Cumulative Layout Shift"],
+       ["total-blocking-time", "Total Blocking Time"], ["first-contentful-paint", "First Contentful Paint"], ["speed-index", "Speed Index"]]
+        .forEach(function (m) { var x = a[m[0]]; if (x && x.displayValue) out.lab.push({ name: m[1], value: x.displayValue, cls: grade(x.score) }); });
+
+      // Real-user data from Chrome (CrUX), only when Google has enough visits for this page or site
+      var le = j.loadingExperience && j.loadingExperience.metrics ? j.loadingExperience : (j.originLoadingExperience && j.originLoadingExperience.metrics ? j.originLoadingExperience : null);
+      if (le) {
+        out.fieldScope = le === j.originLoadingExperience || le.origin_fallback ? "whole site" : "this page";
+        var cat = { FAST: "good", AVERAGE: "avg", SLOW: "poor" }, f = le.metrics;
+        if (f.LARGEST_CONTENTFUL_PAINT_MS) out.field.push({ name: "Largest Contentful Paint", value: (f.LARGEST_CONTENTFUL_PAINT_MS.percentile / 1000).toFixed(1) + " s", cls: cat[f.LARGEST_CONTENTFUL_PAINT_MS.category] || "" });
+        if (f.INTERACTION_TO_NEXT_PAINT) out.field.push({ name: "Interaction to Next Paint", value: f.INTERACTION_TO_NEXT_PAINT.percentile + " ms", cls: cat[f.INTERACTION_TO_NEXT_PAINT.category] || "" });
+        if (f.CUMULATIVE_LAYOUT_SHIFT_SCORE) out.field.push({ name: "Cumulative Layout Shift", value: (f.CUMULATIVE_LAYOUT_SHIFT_SCORE.percentile / 100).toFixed(2), cls: cat[f.CUMULATIVE_LAYOUT_SHIFT_SCORE.category] || "" });
+      }
+
+      // Biggest speed problems Google found (not the headline metrics themselves)
+      ((cats.performance && cats.performance.auditRefs) || []).forEach(function (ref) {
+        var x = a[ref.id];
+        if (!x || ref.group === "metrics" || ref.group === "hidden" || x.score == null || x.score >= 0.9) return;
+        if (["metricSavings", "numeric", "binary"].indexOf(x.scoreDisplayMode) === -1) return;
+        out.opps.push({ title: plain(x.title), value: x.displayValue || "", score: x.score });
+      });
+      out.opps.sort(function (p, q) { return p.score - q.score; });
+      out.opps = out.opps.slice(0, 5);
+
+      // Google's own SEO audits: used as the checklist when no page source is pasted
+      ((cats.seo && cats.seo.auditRefs) || []).forEach(function (ref) {
+        var x = a[ref.id];
+        if (!x || !ref.weight || x.score == null) return;
+        var bad = x.score < 1, critical = ref.id === "is-crawlable" || ref.id === "http-status-code";
+        out.seoChecks.push({ status: !bad ? "pass" : critical ? "fail" : "warn", en: plain(x.title), th: "", detail: "", fix: "" });
+      });
+      return out;
+    }
+
+    function renderSpeed(box, p, err, url, hasHtml) {
+      box.textContent = ""; box.hidden = false;
+      box.appendChild(el("h3", null, "Mobile speed · Google PageSpeed Insights"));
+      box.appendChild(el("p", "src", "Tested: " + url));
+      if (err) { box.appendChild(el("p", "msg", err)); return; }
+
+      var sc = el("div", "scores");
+      [["Performance", p.perf], ["SEO (Google)", p.seo]].forEach(function (s) {
+        if (s[1] == null) return;
+        var d = el("div", "score " + grade(s[1]));
+        d.appendChild(el("b", null, String(Math.round(s[1] * 100))));
+        d.appendChild(el("span", null, s[0] + " / 100"));
+        sc.appendChild(d);
+      });
+      box.appendChild(sc);
+
+      function metricList(title, items) {
+        if (!items.length) return;
+        box.appendChild(el("h4", "sub", title));
+        var ul = el("ul", "metrics");
+        items.forEach(function (m) { var li = el("li", m.cls); li.appendChild(el("strong", null, m.value)); li.appendChild(document.createTextNode(m.name)); ul.appendChild(li); });
+        box.appendChild(ul);
+      }
+      metricList(p.field.length ? "Real visitors, last 28 days (" + p.fieldScope + ")" : "", p.field);
+      if (!p.field.length) box.appendChild(el("p", "note", "Google does not have enough real-visitor data for this page yet, so only the lab test is shown."));
+      metricList("Lab test (one mobile visit)", p.lab);
+
+      if (p.opps.length) {
+        box.appendChild(el("h4", "sub", "Biggest speed fixes · สิ่งที่ทำให้หน้าเว็บช้า"));
+        var ol = el("ul", "checks");
+        p.opps.forEach(function (o) {
+          var li = el("li", "check");
+          li.appendChild(el("span", "badge " + (o.score < 0.5 ? "fail" : "warn"), o.score < 0.5 ? "Critical" : "Improve"));
+          var bx = el("div"); bx.appendChild(el("h3", null, o.title)); if (o.value) bx.appendChild(el("p", null, o.value));
+          li.appendChild(bx); ol.appendChild(li);
+        });
+        box.appendChild(ol);
+      }
+      if (!hasHtml) box.appendChild(el("p", "note", "The checklist below comes from Google's SEO audit. Paste the page source too to get the full on-page check and copy-paste code. · วางซอร์สโค้ดเพิ่ม เพื่อรับผลเช็กละเอียดและโค้ดพร้อมใช้"));
+    }
+
+    function render(checks, snips, speed, speedErr, url) {
       var order = { fail: 0, warn: 1, pass: 2 }, n = { fail: 0, warn: 0, pass: 0 };
-      r.checks.sort(function (a, b) { return order[a.status] - order[b.status]; });
-      r.checks.forEach(function (c) { n[c.status]++; });
+      checks.sort(function (a, b) { return order[a.status] - order[b.status]; });
+      checks.forEach(function (c) { n[c.status]++; });
+      if (last) last.counts = n;
+
+      if (url) renderSpeed($("fp-speed"), speed, speedErr, url, snips.length > 0); else $("fp-speed").hidden = true;
 
       var sum = $("fp-summary"); sum.textContent = "";
       [["fail", "Critical", "ต้องแก้ด่วน"], ["warn", "To improve", "ควรปรับ"], ["pass", "Passed", "ผ่าน"]].forEach(function (s) {
@@ -587,17 +786,18 @@
 
       var list = $("fp-checks"); list.textContent = "";
       var labels = { fail: "Critical", warn: "Improve", pass: "Pass" };
-      r.checks.forEach(function (c) {
+      checks.forEach(function (c) {
         var li = el("li", "check");
         li.appendChild(el("span", "badge " + c.status, labels[c.status]));
         var box = el("div"), h = el("h3", null, c.en + " ");
-        h.appendChild(el("span", "th", "· " + c.th, "th"));
+        if (c.th) h.appendChild(el("span", "th", "· " + c.th, "th"));
         box.appendChild(h);
         if (c.detail) box.appendChild(el("p", null, c.detail));
         if (c.fix && c.status !== "pass") box.appendChild(el("p", "fix", c.fix));
         li.appendChild(box); list.appendChild(li);
       });
 
+      $("fp-code").hidden = !snips.length;
       var wrap = $("fp-snippets"); wrap.textContent = "";
       snips.forEach(function (s) {
         var d = el("div", "snippet"), head = el("div", "snippet-head"), t = el("div");
@@ -612,18 +812,114 @@
       var sec = $("results"); sec.hidden = false; sec.scrollIntoView();
     }
 
+    function setBusy(on) {
+      $("fp-loading").hidden = !on;
+      $("fp-run").disabled = on; $("fp-demo").disabled = on;
+    }
+
     $("fp-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var html = $("fp-html").value.trim(), msg = $("fp-msg");
+      var html = $("fp-html").value.trim(), rawUrl = clean($("fp-url").value), msg = $("fp-msg");
       msg.textContent = "";
-      if (!/<(html|head|body|title|meta|h1)[\s>]/i.test(html)) {
+      var hasHtml = /<(html|head|body|title|meta|h1)[\s>]/i.test(html);
+      var url = rawUrl ? normUrl(rawUrl) : "";
+      if (rawUrl && !url) {
+        msg.textContent = "Please enter a full web address, for example https://your-site.com/ · กรอกลิงก์ให้ครบ";
+        $("fp-url").focus();
+        return;
+      }
+      if (html && !hasHtml) {
         msg.textContent = "Please paste the full page source (it should start with <!DOCTYPE html> or <html>). · วางซอร์สโค้ดทั้งหน้าก่อนนะครับ";
         $("fp-html").focus();
         return;
       }
+      if (!hasHtml && !url) {
+        msg.textContent = "Enter a page URL, paste the page source, or both. · ใส่ลิงก์หรือวางซอร์สโค้ดอย่างน้อย 1 อย่าง";
+        $("fp-url").focus();
+        return;
+      }
       var biz = clean($("fp-business").value), kw = clean($("fp-keyword").value), city = clean($("fp-city").value);
-      var r = analyse(html, kw);
-      render(r, snippets(r, biz, kw, city));
+      var r = hasHtml ? analyse(html, kw) : null;
+
+      function show(speed, speedErr) {
+        var checks = r ? r.checks : (speed ? speed.seoChecks : []);
+        last = { url: url || (r && r.canon) || "", keyword: kw, business: biz, checks: checks, speed: speed };
+        render(checks, r ? snippets(r, biz, kw, city) : [], speed, speedErr, url);
+        dataLayer.push({ event: "fixpack_run", fixpack_speed_test: !!url, fixpack_source_check: !!r });
+      }
+      if (!url) return show(null, null);
+
+      setBusy(true);
+      runPsi(url)
+        .then(function (j) { return { data: parsePsi(j) }; }, function (err) { return { error: psiError(err) }; })
+        .then(function (res) {
+          setBusy(false);
+          if (res.error && !r) { msg.textContent = res.error; return; }
+          show(res.data || null, res.error || null);
+        });
+    });
+
+    // ---- Lead form: "Email me this Fix Pack" ----
+    function summaryText() {
+      var L = [], n = last.counts || {};
+      L.push("SEO Fix Pack" + (last.url ? " for " + last.url : ""));
+      if (last.keyword) L.push("Main keyword: " + last.keyword);
+      L.push("Critical: " + (n.fail || 0) + " · To improve: " + (n.warn || 0) + " · Passed: " + (n.pass || 0));
+      if (last.speed) {
+        var s = last.speed;
+        if (s.perf != null) L.push("Mobile performance score: " + Math.round(s.perf * 100) + "/100");
+        if (s.seo != null) L.push("Google SEO score: " + Math.round(s.seo * 100) + "/100");
+        s.opps.forEach(function (o) { L.push("- Speed: " + o.title + (o.value ? " (" + o.value + ")" : "")); });
+      }
+      L.push("", "To fix:");
+      last.checks.filter(function (c) { return c.status !== "pass"; }).forEach(function (c) {
+        L.push("- [" + (c.status === "fail" ? "Critical" : "Improve") + "] " + c.en + (c.fix ? " → " + c.fix : ""));
+      });
+      return L.join("\n").slice(0, 4000);
+    }
+
+    function utm() {
+      var p = new URLSearchParams(location.search), o = {};
+      ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (p.get(k)) o[k] = p.get(k).slice(0, 100); });
+      return o;
+    }
+
+    $("lead-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var lm = $("lead-msg"), ok = $("lead-ok"), btn = $("lead-send");
+      lm.textContent = ""; ok.textContent = "";
+      var name = clean($("lead-name").value), email = clean($("lead-email").value), contact = clean($("lead-contact").value);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { lm.textContent = "Please enter a valid email address. · กรุณากรอกอีเมลให้ถูกต้อง"; $("lead-email").focus(); return; }
+      if (!$("lead-consent").checked) { lm.textContent = "Please tick the consent box so we can send the report. · กรุณาติ๊กยินยอมก่อนส่ง"; $("lead-consent").focus(); return; }
+      if (!last) return;
+      if ($("lead-website").value) { ok.textContent = "Thank you!"; return; } // bot filled the hidden field
+
+      var summary = summaryText();
+      if (!LEAD_ENDPOINT) {
+        // Not connected to Google Sheets yet: open the visitor's email app with the report filled in
+        location.href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent("My SEO Fix Pack") +
+          "&body=" + encodeURIComponent(summary.slice(0, 1500) + "\n\nName: " + name + "\nEmail: " + email + (contact ? "\nLINE / phone: " + contact : ""));
+        ok.textContent = "Your email app should open with the report. Press send and we'll reply. · กดส่งอีเมลได้เลย";
+        dataLayer.push({ event: "fixpack_lead", fixpack_lead_method: "mailto" });
+        return;
+      }
+
+      btn.disabled = true;
+      // text/plain body = "simple" request, so the browser sends it to Apps Script without a CORS preflight
+      fetch(LEAD_ENDPOINT, { method: "POST", body: JSON.stringify({
+        name: name, email: email, contact: contact, consent: true,
+        url: last.url, keyword: last.keyword, business: last.business, counts: last.counts || {},
+        summary: summary, page: location.href, referrer: document.referrer.slice(0, 300), utm: utm(), website: ""
+      }) })
+        .then(function (res) { return res.json(); })
+        .then(function (j) {
+          if (!j.ok) throw new Error(j.error || "error");
+          ok.textContent = "Sent! Check your inbox (and the spam folder). We'll reply soon. · ส่งแล้ว เช็กอีเมลได้เลย";
+          $("lead-form").reset();
+          dataLayer.push({ event: "fixpack_lead", fixpack_lead_method: "sheet" });
+        })
+        .catch(function () { lm.textContent = "Sorry, it didn't send. Please message us on LINE @adscraftdigital or email " + LEAD_EMAIL + ". · ส่งไม่สำเร็จ ทักทาง LINE ได้เลย"; })
+        .then(function () { btn.disabled = false; });
     });
 
     // Demo: load this site's own home page (same origin, so the browser allows it)
